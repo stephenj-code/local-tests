@@ -28,13 +28,12 @@ def get_token() -> str:
 
 def main():
     token = get_token()
-    print("token is:", token)
     headers = {"Authorization": f"Bearer {token}"}
 
-    health = httpx.get(f"{API_BASE}/health", headers=headers)
+    health = httpx.get(f"{API_BASE}/health", headers=headers, timeout=10)
     print("health:", health.json())
 
-    ready = httpx.get(f"{API_BASE}/ready", headers=headers)
+    ready = httpx.get(f"{API_BASE}/ready", headers=headers, timeout=10)
     print("ready: ", ready.json())
 
 
