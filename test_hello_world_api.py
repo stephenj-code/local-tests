@@ -17,7 +17,7 @@ def get_token() -> str:
         f"{KEYCLOAK_URL}/realms/{REALM}/protocol/openid-connect/token",
         data={
             "grant_type":    "client_credentials",
-            "client_id":     CLIENT_ID,
+            "client_id":     "hello-world-api",
             "client_secret": CLIENT_SECRET,
             "audience":      "hello-world-api",   # Istio JWT policy checks this
         },
